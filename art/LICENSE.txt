@@ -1,0 +1,8 @@
+Exercise drawings from Workout Guide by Bryl Lim, with poses from Everkinetic.
+https://github.com/bryllim/workout-guide
+
+License: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes: cropped, recolored, line weight changed. These versions carry the same license.
+The icons in ../icons use one of these drawings and carry the same license.

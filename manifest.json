@@ -1,0 +1,17 @@
+{
+  "name": "SM's Bodyweight Push/Pull/Legs",
+  "short_name": "Push/Pull/Legs",
+  "description": "A workout tracker for the six-day bodyweight push, pull, legs routine.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#051F20",
+  "theme_color": "#051F20",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
