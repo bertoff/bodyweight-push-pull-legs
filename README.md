@@ -40,6 +40,6 @@ npm test                      # check the workout rules
 
 ## Credits
 
-- The routine and progressions come from the Reddit post "SM's Bodyweight Push/Pull/Legs" and the r/bodyweightfitness wiki. The warm-up lists and most form tips were written for this app.
-- The exercise drawings in `art/` are from [Workout Guide](https://github.com/bryllim/workout-guide) by Bryl Lim, with poses from Everkinetic. They are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They were cropped and recolored, and their line weight was changed. The changed versions carry the same license.
+- The routine and progressions come from the Reddit post "SM's Bodyweight Push/Pull/Legs" and the r/bodyweightfitness wiki, except weighted push-ups and weighted ring dips, which were added. The warm-up lists and most form tips were written for this app.
+- The ring dip drawings were added by the repo owner. The other exercise drawings in `art/` are from [Workout Guide](https://github.com/bryllim/workout-guide) by Bryl Lim, with poses from Everkinetic. They are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They were cropped and recolored, and their line weight was changed. The changed versions carry the same license.
 - The Barlow fonts use the SIL Open Font License. See `fonts/OFL-LICENSE.txt`.

@@ -4,6 +4,7 @@
 const r = (n, o = {}) => ({ n, t: 'r', ...o }); // counted in reps
 const h = (n, o = {}) => ({ n, t: 'h', ...o }); // held, counted in seconds
 const WIKI = 'From the Reddit wiki', POST = 'From the Reddit post', MORE = WIKI + '. More steps to come';
+const MINE = 'Added for you, not from the Reddit wiki';
 const first = x => 'Do first: ' + x;
 
 export const CATS = { push: 'Push', pull: 'Pull', legs: 'Legs', core: 'Core' };
@@ -11,7 +12,9 @@ export const CATS = { push: 'Push', pull: 'Pull', legs: 'Legs', core: 'Core' };
 export const GOALS = [
   { id: 'dip', cat: 'push', name: 'Dip', src: WIKI, steps: [h('Parallel bar support hold'), r('Negative dip'), r('Parallel bar dip'), r('Weighted dip')] },
   { id: 'pushup', cat: 'push', name: 'Push-up', src: WIKI, steps: [r('Vertical push-up'), r('Incline push-up'), r('Full push-up'), r('Diamond push-up'), r('Pseudo planche push-up')] },
+  { id: 'wpushup', cat: 'push', name: 'Weighted push-up', src: MINE, steps: [r('Weighted push-up')] },
   { id: 'ringdip', cat: 'push', name: 'Ring dip', src: WIKI, steps: [r('Ring dip'), r('Rings turned out dip')] },
+  { id: 'wringdip', cat: 'push', name: 'Weighted ring dip', src: MINE, steps: [r('Weighted ring dip')] },
   { id: 'ringpushup', cat: 'push', name: 'Ring push-up', src: first('diamond push-up'), steps: [r('Rings wide push-up'), r('Rings push-up'), r('Rings turned out push-up'), r('Rings turned out pseudo planche push-up')] },
   { id: 'onearmpushup', cat: 'push', name: 'One-arm push-up', src: first('diamond push-up'), steps: [r('One-arm push-up on stairs', { side: 1 }), r('Straddle one-arm push-up', { side: 1 }), r('Full one-arm push-up', { side: 1 })] },
   { id: 'archer', cat: 'push', name: 'One-arm, archer path', src: first('diamond push-up'), steps: [r('Uneven push-up', { side: 1 }), r('Archer push-up', { side: 1 }), r('Full one-arm push-up', { side: 1 })] },
@@ -77,6 +80,7 @@ const two = (s, t, a, b, la, lb) => [`${s}-${t}`, `${s}-${a}`, `${s}-${b}`, la, 
 const DIP = two('dip', 3, 1, 3, 'Top', 'Bottom'), PU = two('pull-up', 1, 3, 1, 'Bottom', 'Top'), ROW = two('inverted-row', 3, 3, 1, 'Bottom', 'Top');
 export const ART = {
   'Parallel bar support hold': one('dip-1'), 'Parallel bar support': one('dip-1'), 'Negative dip': DIP, 'Parallel bar dip': DIP,
+  'Ring dip': one('ring-dip-1'), 'Weighted ring dip': one('weighted-ring-dip-1'), 'Weighted push-up': two('weighted-push-up', 1, 3, 1, 'Top', 'Bottom'),
   'Weighted dip': two('weighted-dip', 1, 1, 3, 'Top', 'Bottom'),
   'Vertical push-up': two('wall-push-up', 1, 1, 3, 'Top', 'Bottom'), 'Incline push-up': two('incline-push-up', 1, 1, 3, 'Top', 'Bottom'),
   'Full push-up': two('push-up', 1, 1, 3, 'Top', 'Bottom'), 'Diamond push-up': two('diamond-push-up', 1, 3, 1, 'Top', 'Bottom'),
@@ -93,7 +97,7 @@ export const ART = {
 };
 // Swapped in once weight is added.
 export const ART_KG = {
-  'Parallel bar dip': ART['Weighted dip'], 'Full push-up': two('weighted-push-up', 1, 3, 1, 'Top', 'Bottom'),
+  'Parallel bar dip': ART['Weighted dip'], 'Ring dip': ART['Weighted ring dip'], 'Full push-up': two('weighted-push-up', 1, 3, 1, 'Top', 'Bottom'),
   'Pull-up': two('weighted-pull-up', 1, 3, 1, 'Bottom', 'Top'), 'Max pull-ups': two('weighted-pull-up', 1, 3, 1, 'Bottom', 'Top'),
 };
 
@@ -105,10 +109,12 @@ export const CUES = {
   'Parallel bar dip': ['Keep your body straight or slightly hollow, with no bend at the hips.', 'Lock your arms out at the top and push your shoulders down.', TEMPO],
   'Weighted dip': ['Same form as a normal dip: straight body, no bend at the hips.', 'Lock out at the top and push your shoulders down.', 'Add weight in small jumps.'],
   'Ring dip': ['Keep the rings close to your sides.', 'Lock out at the top before the next rep.', TEMPO],
+  'Weighted ring dip': ['Hang the weight from a belt and let it settle before you start.', 'Keep the rings close to your sides and lock out at the top.', 'Add weight in small jumps.'],
   'Rings turned out dip': ['Turn your palms forward at the top of every rep.', 'Keep your elbows locked while the rings are turned out.', TEMPO],
   'Vertical push-up': ['Stand and push from a wall, body in one line.', 'Keep your elbows close to your sides.', TEMPO],
   'Incline push-up': ['Hands on a bench or bar. The lower it is, the harder it gets.', 'Keep head, hips and heels in one line.', TEMPO],
   'Full push-up': ['Keep head, hips and heels in one line.', 'Elbows close to your sides, chest to the floor.', TEMPO],
+  'Weighted push-up': ['Set the weight high on your back, or wear a vest.', 'Keep head, hips and heels in one line.', 'Add weight in small jumps.'],
   'Diamond push-up': ['Hands together under your chest.', 'Keep your elbows close and your body straight.', TEMPO],
   'Pseudo planche push-up': ['Hands by your waist, fingers turned out.', 'Lean forward and stay leaning for the whole rep.', 'Keep your body straight and your shoulder blades apart at the top.'],
   'Pull-up': ['Start from a full hang with straight arms.', 'Pull your shoulder blades down first, then your elbows.', 'Chin over the bar, no swinging. ' + TEMPO],

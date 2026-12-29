@@ -1,4 +1,4 @@
-Exercise drawings from Workout Guide by Bryl Lim, with poses from Everkinetic.
+Exercise drawings (all except ring-dip and weighted-ring-dip, which were added by the repo owner) from Workout Guide by Bryl Lim, with poses from Everkinetic.
 https://github.com/bryllim/workout-guide
 
 License: Creative Commons Attribution-ShareAlike 4.0 International

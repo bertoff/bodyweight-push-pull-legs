@@ -70,3 +70,11 @@ test('logging a day you forgot lands on that day, in order', () => {
   L.startWorkout(s, 1, at('2027-01-06', 20), '2027-01-05'); L.logSet(s, 6, 0); assert.equal(s.active.phase, 'set'); const w = L.finish(s);
   assert.equal(w.date, '2027-01-05'); assert.equal(w.ms, 0); assert.deepEqual(s.log.map(x => x.date), [MONDAY, '2027-01-05', '2027-01-06']);
 });
+test('weighted push-ups and ring dips can be picked, start loaded and keep adding weight', () => {
+  for (const [goal, ex] of [['wpushup', 'Weighted push-up'], ['wringdip', 'Weighted ring dip']]) {
+    const s = L.fresh(); s.goals.push1 = { goal, step: 0 }; assert.equal(L.clean(JSON.parse(JSON.stringify(s))).goals.push1.goal, goal); assert.ok(ART[ex] && CUES[ex]);
+    assert.deepEqual([L.pickOf(s, 'push1').ex.n, L.prefill(s, L.makeItem(s, 'push1')).kg], [ex, 2.5]);
+    L.startWorkout(s, 0, at(MONDAY)); for (let i = 0; i < 5; i++) L.logSet(s, 8, 2.5, at(MONDAY) + i); const o = L.offers(s, s.active)[0]; assert.deepEqual([o.next, o.kg], [null, 5]); L.finish(s, { push1: 'kg' }); assert.equal(L.prefill(s, L.makeItem(s, 'push1')).kg, 5);
+  }
+});
+test('every picture is saved for offline use', () => { const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8'); for (const f of fs.readdirSync(new URL('../art', import.meta.url))) if (f.endsWith('.svg')) assert.ok(sw.includes(f.slice(0, -4) + ' ') || sw.includes(f.slice(0, -4) + '`'), f); });
